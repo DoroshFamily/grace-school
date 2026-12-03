@@ -91,7 +91,7 @@ button { cursor: pointer; }
 .founders { align-items: center; }
 .founders-photo { position: relative; width: min(92%, 630px); }
 .founders-photo img, .contact-photo { width: 100%; aspect-ratio: 1.14; object-fit: cover; }
-.founders-photo img { clip-path: url(#founders-mask); }
+.founders-photo img { object-position: center 10%; clip-path: url(#founders-mask); }
 .founders-photo::after { content: ""; position: absolute; right: -5%; bottom: -5%; width: 31%; aspect-ratio: 1; background: url("images/founders-shape.svg") center / contain no-repeat; }
 .founders figure { font-size: clamp(1.2rem, 2vw, 2.2rem); }
 .quote-mark { font: 400 2.4em/1 var(--display); }
@@ -151,6 +151,8 @@ button { cursor: pointer; }
   .team-track { grid-auto-columns: calc((100% - 20px) / 2); }
 }
 @media (max-width: 600px) {
+  .values-grid { grid-template-columns: 1fr; }
+  .value { min-height: 0; }
   .header-inner { padding-block: 15px; }
   .header-links { gap: 12px; }
   .header-links .button { padding: .75em .95em; font-size: .75rem; }
@@ -171,7 +173,6 @@ button { cursor: pointer; }
   .contact-photo { max-height: 380px; }
 }
 @media (max-width: 370px) {
-  .values-grid { grid-template-columns: 1fr; }
   .logo { width: 110px; }
 }
 @media (prefers-reduced-motion: reduce) {
