@@ -78,7 +78,7 @@
       <section class="section wrap team" id="team">
         <h2>Meet the Team</h2>
         <div class="carousel">
-          <ul class="team-track" tabindex="0" aria-label="Team profiles">
+          <ul class="team-track" id="team-profiles" tabindex="0" aria-label="Team profiles">
             <li class="team-card">
               <img src="assets/images/jill.png" alt="Miss Jill" loading="lazy">
               <div>
@@ -123,8 +123,8 @@
             </li>
           </ul>
           <div class="carousel-controls" hidden>
-            <button type="button" data-direction="-1" aria-label="Previous team profile">←</button>
-            <button type="button" data-direction="1" aria-label="Next team profile">→</button>
+            <button type="button" data-direction="-1" aria-controls="team-profiles" aria-label="Previous team profile">←</button>
+            <button type="button" data-direction="1" aria-controls="team-profiles" aria-label="Next team profile">→</button>
           </div>
         </div>
       </section>
@@ -161,16 +161,8 @@
       <h2>Let’s chat!</h2>
       <div class="contact-grid">
         <div>
-          <!-- Add a public form service HTTPS endpoint as the action to enable submissions. -->
-          <form id="contact-form" method="post" hidden>
-            <fieldset class="names"><legend>Name</legend>
-              <label>First Name<input name="first_name" autocomplete="given-name" required maxlength="100"></label>
-              <label>Last Name<input name="last_name" autocomplete="family-name" required maxlength="100"></label>
-            </fieldset>
-            <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
-            <label>Message<textarea name="message" required rows="4" maxlength="3000"></textarea></label>
-            <button class="button" type="submit">Send</button>
-          </form>
+          <script type="text/javascript" src="https://form.jotform.com/jsform/263366320009047"></script>
+          <noscript><p><a href="https://form.jotform.com/263366320009047">Open the contact form</a></p></noscript>
           <div id="contact-options">
             <a class="button" href="tel:+19049945680">Call (904) 994-5680</a>
           </div>
@@ -180,11 +172,19 @@
     </section>
   </main>
   <footer class="site-footer bright">
-    <div class="wrap">
-      <h2>GRACE<br> COMMUNITY<br> Co-Op</h2>
-      <address><strong>Address:</strong><br>11351 Old Kings Road<br>Jacksonville, FL 32219</address>
-      <p><a href="tel:+19049945680">904 994 5680</a></p>
-      <p><a href="https://www.instagram.com/graceschooljax/">Instagram</a></p>
+    <div class="wrap footer-grid">
+      <div>
+        <h2>GRACE<br> COMMUNITY<br> Co-Op</h2>
+        <address><strong>Address:</strong><br>11351 Old Kings Road<br>Jacksonville, FL 32219</address>
+        <p><a href="tel:+19049945680">904 994 5680</a></p>
+        <p><a href="https://www.instagram.com/graceschooljax/">Instagram</a></p>
+      </div>
+      <div>
+        <iframe class="footer-map" title="Grace Community Co-Op location on Google Maps"
+          src="https://maps.google.com/maps?q=11351%20Old%20Kings%20Road%2C%20Jacksonville%2C%20FL%2032219&amp;z=15&amp;output=embed"
+          loading="lazy" allowfullscreen></iframe>
+        <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=11351%20Old%20Kings%20Road%2C%20Jacksonville%2C%20FL%2032219">Get directions</a></p>
+      </div>
     </div>
   </footer>
 </body>

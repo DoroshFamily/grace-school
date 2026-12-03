@@ -99,12 +99,33 @@ button { cursor: pointer; }
 .founders small { display: block; font-style: italic; }
 
 .team h2 { text-align: center; }
+.carousel { position: relative; --arrow-size: 44px; }
+.carousel.has-controls { padding-inline: calc(var(--arrow-size) + 7px); }
+.has-controls .team-track { scrollbar-width: none; }
+.has-controls .team-track::-webkit-scrollbar { display: none; }
 .team-track { margin: 0; padding: 6px; list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 40px) / 3); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 6px; }
 .team-card { scroll-snap-align: start; min-width: 0; }
 .team-card img { width: 100%; aspect-ratio: .9; object-fit: cover; border-radius: 5px; margin-bottom: 1.4rem; }
 .team-card p { max-width: 45ch; }
-.carousel-controls { display: flex; justify-content: flex-end; gap: .7rem; margin-top: 18px; }
-.carousel-controls button { display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: white; color: var(--purple); font-size: 1.5rem; line-height: 1; }
+.carousel-controls { position: absolute; inset: 0; pointer-events: none; }
+.carousel-controls button {
+  position: absolute;
+  top: clamp(82px, 13vw, 210px);
+  display: grid;
+  place-items: center;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: var(--purple);
+  font-size: 1.5rem;
+  line-height: 1;
+  pointer-events: auto;
+}
+.carousel-controls button:first-child { left: 0; }
+.carousel-controls button:last-child { right: 0; }
+.carousel-controls button[aria-disabled="true"] { opacity: .55; cursor: default; }
 
 .tuition { max-width: 1050px; font-size: clamp(1.1rem, 1.8vw, 1.9rem); }
 .tuition > p { margin-bottom: 1.4em; }
@@ -116,14 +137,12 @@ button { cursor: pointer; }
 .tuition details[open] summary::after { transform: rotate(225deg); margin-top: .25em; }
 .fee-details { padding: .6em clamp(0px, 8vw, 140px) 1.7em; }
 .contact-photo { clip-path: url(#contact-mask); }
-#contact-form label { display: block; margin-bottom: 1em; }
-#contact-form input, #contact-form textarea { display: block; width: 100%; margin-top: .3em; border: 1px solid #fffc; border-radius: 24px; padding: .75em 1em; color: white; background: transparent; }
-#contact-form textarea { resize: vertical; }
-.names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; border: 0; }
 .site-footer { border-radius: 24px 24px 0 0; padding-block: clamp(48px, 6vw, 100px); }
 .site-footer h2 { font-size: clamp(1.45rem, 2.2vw, 2.6rem); margin-bottom: 1em; }
 .site-footer address { font-style: normal; font-size: 1.2rem; margin-bottom: 1em; }
 .site-footer a { font-weight: 700; }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 5vw, 80px); }
+.footer-map { display: block; width: 100%; height: clamp(260px, 32vw, 410px); border: 0; border-radius: 15px; margin-bottom: .7rem; }
 
 @media (max-width: 950px) {
   .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -147,7 +166,8 @@ button { cursor: pointer; }
   .grade-middle, .grade-elementary, .grade-small { margin: 0; }
   .grade-small { grid-area: 2 / 1 / 3 / 3; justify-self: center; width: 50%; }
   .day-shape { display: none; }
-  .team-track { grid-auto-columns: 89%; }
+  .team-track { grid-auto-columns: 100%; }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); }
   .contact-photo { max-height: 380px; }
 }
 @media (max-width: 370px) {
